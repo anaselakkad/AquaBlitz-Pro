@@ -1,0 +1,91 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      {% if section.settings.badge_text != blank %}
+        <span class="badge badge--accent">{{ section.settings.badge_text }}</span>
+      {% endif %}
+
+      <h1 class="hero__title">{{ section.settings.title }}</h1>
+      <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+
+      <div class="hero__actions">
+        {% if section.settings.button_link != blank %}
+          <a href="{{ section.settings.button_link }}" class="btn btn--primary btn--lg">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+
+      <div class="hero__trust">
+        <span class="hero__stars">★★★★★</span>
+        <span>{{ section.settings.trust_text }}</span>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      {% if section.settings.image != blank %}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}"
+             alt="{{ section.settings.title | escape }}"
+             width="600" height="600" loading="eager"
+             class="hero__image">
+      {% else %}
+        <div class="hero__image-placeholder">
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+      {% endif %}
+      <div class="hero__splash hero__splash--1"></div>
+      <div class="hero__splash hero__splash--2"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Texte du badge",
+      "default": "Rupture probable — stock limité"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre principal",
+      "default": "Le pistolet à eau qui tire tout seul"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "Tir automatique continu, portée 10 mètres, rechargeable en USB-C. Fini les pistolets à eau qu'il faut recharger à la main."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image produit"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du bouton",
+      "default": "Je commande le mien"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "text",
+      "id": "trust_text",
+      "label": "Texte de confiance",
+      "default": "4.8/5 sur plus de 300 avis"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

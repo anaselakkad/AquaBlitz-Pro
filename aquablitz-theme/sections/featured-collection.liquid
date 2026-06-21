@@ -1,0 +1,58 @@
+<section class="featured-collection">
+  <div class="container">
+    <div class="featured-collection__header">
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+      {% if section.settings.collection != blank %}
+        <a href="{{ section.settings.collection.url }}" class="featured-collection__view-all">Voir tout →</a>
+      {% endif %}
+    </div>
+
+    <div class="product-grid">
+      {% if section.settings.collection != blank %}
+        {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..4) %}
+          <div class="product-card product-card--placeholder">
+            <div class="product-card__image-wrap"></div>
+            <p>Ajoutez une collection pour afficher vos produits</p>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Produits vedettes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Notre sélection été"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection à afficher"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Nombre de produits",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Produits vedettes"
+    }
+  ]
+}
+{% endschema %}

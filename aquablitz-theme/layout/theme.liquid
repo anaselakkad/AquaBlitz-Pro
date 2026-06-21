@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_primary }}">
+
+  <title>
+    {{ page_title }}{% if page_title contains shop.name %}{% else %} | {{ shop.name }}{% endif %}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+  {{ content_for_header }}
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    :root {
+      --color-primary: {{ settings.color_primary }};
+      --color-accent: {{ settings.color_accent }};
+      --color-accent-2: {{ settings.color_accent_2 }};
+      --color-dark: {{ settings.color_dark }};
+      --color-light-bg: {{ settings.color_light_bg }};
+      --color-white: {{ settings.color_white }};
+      --page-width: {{ settings.page_width }}px;
+      --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+      --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+    }
+  </style>
+
+  {{ settings.font_heading | font_face: font_display: 'swap' }}
+  {{ settings.font_body | font_face: font_display: 'swap' }}
+
+  <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+</head>
+
+<body class="template-{{ request.page_type }}">
+
+  <a class="skip-to-content" href="#MainContent">Aller au contenu</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  <div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__overlay" data-cart-close></div>
+    <div class="cart-drawer__panel" role="dialog" aria-label="Panier">
+      <div class="cart-drawer__header">
+        <h2>Votre panier</h2>
+        <button class="cart-drawer__close" data-cart-close aria-label="Fermer le panier">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="cart-drawer__body" id="cart-drawer-body">
+        <!-- Rempli dynamiquement en JS via /cart.js -->
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

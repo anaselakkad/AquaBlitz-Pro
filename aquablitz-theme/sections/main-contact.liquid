@@ -1,0 +1,36 @@
+<section class="page-section">
+  <div class="container container--narrow">
+    <h1 class="page-section__title">{{ page.title | default: "Contact" }}</h1>
+    <p class="page-section__intro">Une question ? Notre équipe vous répond sous 24h.</p>
+
+    {% form 'contact', class: 'contact-form' %}
+      {% if form.posted_successfully? %}
+        <p class="contact-form__success">Merci, votre message a bien été envoyé.</p>
+      {% endif %}
+
+      <div class="form-field">
+        <label for="ContactFormName">Nom</label>
+        <input type="text" id="ContactFormName" name="contact[name]" required>
+      </div>
+
+      <div class="form-field">
+        <label for="ContactFormEmail">E-mail</label>
+        <input type="email" id="ContactFormEmail" name="contact[email]" required>
+      </div>
+
+      <div class="form-field">
+        <label for="ContactFormMessage">Message</label>
+        <textarea id="ContactFormMessage" name="contact[body]" rows="5" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn--primary">Envoyer</button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page contact",
+  "settings": []
+}
+{% endschema %}

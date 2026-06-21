@@ -1,0 +1,21 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Rechercher"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "sold_out": "Rupture de stock",
+      "quantity": "Quantité"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Votre panier",
+      "empty": "Votre panier est vide",
+      "checkout": "Passer la commande"
+    }
+  }
+}

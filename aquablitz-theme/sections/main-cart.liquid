@@ -1,0 +1,61 @@
+<section class="cart-page">
+  <div class="container container--narrow">
+    <h1 class="cart-page__title">Votre panier</h1>
+
+    {% if cart.item_count > 0 %}
+      {% form 'cart', cart, class: 'cart-form' %}
+        <div class="cart-table">
+          {% for item in cart.items %}
+            <div class="cart-line">
+              <div class="cart-line__image">
+                {% if item.image %}
+                  <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" width="90" height="90" loading="lazy">
+                {% endif %}
+              </div>
+              <div class="cart-line__info">
+                <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <span class="cart-line__variant">{{ item.variant.title }}</span>
+                {% endunless %}
+                <span class="cart-line__price-mobile">{{ item.final_price | money }}</span>
+              </div>
+              <div class="cart-line__qty">
+                <div class="quantity-stepper">
+                  <button type="button" class="quantity-stepper__btn" data-cart-qty-minus data-key="{{ item.key }}" aria-label="Diminuer">−</button>
+                  <input type="number" class="quantity-stepper__input" value="{{ item.quantity }}" min="0" data-cart-qty-input data-key="{{ item.key }}">
+                  <button type="button" class="quantity-stepper__btn" data-cart-qty-plus data-key="{{ item.key }}" aria-label="Augmenter">+</button>
+                </div>
+              </div>
+              <div class="cart-line__price">{{ item.final_price | money }}</div>
+              <button type="button" class="cart-line__remove" data-cart-remove data-key="{{ item.key }}" aria-label="Retirer l'article">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.5 9.5h6L11.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-summary__row cart-summary__row--total">
+            <span>Sous-total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-summary__note">Frais de livraison calculés à l'étape suivante.</p>
+          <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--full">Passer la commande</button>
+          <a href="{{ routes.all_products_collection_url }}" class="cart-summary__continue">← Continuer mes achats</a>
+        </div>
+      {% endform %}
+    {% else %}
+      <div class="cart-empty">
+        <p>Votre panier est vide pour le moment.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Découvrir nos produits</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page panier",
+  "settings": []
+}
+{% endschema %}

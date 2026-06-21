@@ -1,0 +1,52 @@
+<section class="faq">
+  <div class="container container--narrow">
+    <h2 class="section-title section-title--center">{{ section.settings.title }}</h2>
+
+    <div class="faq__list">
+      {% for block in section.blocks %}
+        <details class="faq-item" {{ block.shopify_attributes }}>
+          <summary class="faq-item__question">
+            {{ block.settings.question }}
+            <svg class="faq-item__icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="faq-item__answer">{{ block.settings.answer }}</div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Questions fréquentes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Combien de temps pour recevoir ma commande ?" },
+        { "type": "richtext", "id": "answer", "label": "Réponse", "default": "<p>Le délai de livraison estimé est de 7 à 12 jours ouvrés selon votre pays.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "faq_item", "settings": { "question": "Combien de temps pour recevoir ma commande ?", "answer": "<p>Le délai de livraison estimé est de 7 à 12 jours ouvrés selon votre pays de livraison. Vous recevrez un numéro de suivi par e-mail dès l'expédition.</p>" } },
+        { "type": "faq_item", "settings": { "question": "Le produit est-il adapté aux enfants ?", "answer": "<p>Oui, il est conçu pour un usage familial. Nous recommandons une utilisation sous supervision d'un adulte pour les enfants de moins de 8 ans.</p>" } },
+        { "type": "faq_item", "settings": { "question": "Que faire si mon produit arrive endommagé ?", "answer": "<p>Contactez notre service client dans les 30 jours suivant la réception avec une photo du produit : nous procéderons à un remplacement ou un remboursement intégral.</p>" } },
+        { "type": "faq_item", "settings": { "question": "Puis-je retourner le produit ?", "answer": "<p>Oui, vous disposez de 30 jours après réception pour nous retourner le produit non utilisé et obtenir un remboursement.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+{% if settings.show_announcement %}
+<div class="announcement-bar">
+  <p class="announcement-bar__text">{{ settings.announcement_text }}</p>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Bandeau d'annonce",
+  "settings": []
+}
+{% endschema %}

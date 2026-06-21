@@ -1,0 +1,120 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "AquaBlitz",
+    "theme_version": "1.0.0",
+    "theme_author": "Custom Build",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Couleur primaire (bleu électrique)",
+        "default": "#0B3D91"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Couleur accent (jaune éclaboussure)",
+        "default": "#F4D03F"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_2",
+        "label": "Couleur accent secondaire (corail)",
+        "default": "#FF6B4A"
+      },
+      {
+        "type": "color",
+        "id": "color_dark",
+        "label": "Texte foncé",
+        "default": "#0A1A33"
+      },
+      {
+        "type": "color",
+        "id": "color_light_bg",
+        "label": "Fond clair",
+        "default": "#F4FAFC"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "Blanc",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Typographie",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Police des titres",
+        "default": "poppins_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Police du texte",
+        "default": "inter_n4"
+      }
+    ]
+  },
+  {
+    "name": "Mise en page",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Largeur maximale du contenu",
+        "min": 1000,
+        "max": 1600,
+        "step": 50,
+        "unit": "px",
+        "default": 1280
+      }
+    ]
+  },
+  {
+    "name": "Bandeau d'annonce",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_announcement",
+        "label": "Afficher le bandeau d'annonce",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Texte du bandeau",
+        "default": "Livraison offerte dès 39€ — Stock limité pour l'été"
+      }
+    ]
+  },
+  {
+    "name": "Réseaux sociaux",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "URL Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "URL TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "URL Facebook"
+      }
+    ]
+  }
+]

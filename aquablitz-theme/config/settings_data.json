@@ -1,0 +1,18 @@
+{
+  "current": {
+    "color_primary": "#0B3D91",
+    "color_accent": "#F4D03F",
+    "color_accent_2": "#FF6B4A",
+    "color_dark": "#0A1A33",
+    "color_light_bg": "#F4FAFC",
+    "color_white": "#FFFFFF",
+    "font_heading": "poppins_n7",
+    "font_body": "inter_n4",
+    "page_width": 1280,
+    "show_announcement": true,
+    "announcement_text": "Livraison offerte dès 39€ — Stock limité pour l'été",
+    "social_instagram": "",
+    "social_tiktok": "",
+    "social_facebook": ""
+  }
+}

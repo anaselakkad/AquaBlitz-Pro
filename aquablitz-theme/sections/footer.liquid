@@ -1,0 +1,94 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+
+    <div class="site-footer__col site-footer__col--brand">
+      <span class="site-footer__logo">{{ shop.name | default: "AquaBlitz" }}</span>
+      <p class="site-footer__tagline">{{ section.settings.tagline | default: "Le meilleur de l'été, sans les longueurs." }}</p>
+
+      <div class="site-footer__social">
+        {% if settings.social_instagram != blank %}
+          <a href="{{ settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="1.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.3"/><circle cx="9" cy="9" r="3.3" stroke="currentColor" stroke-width="1.3"/><circle cx="13.2" cy="4.8" r="0.9" fill="currentColor"/></svg>
+          </a>
+        {% endif %}
+        {% if settings.social_tiktok != blank %}
+          <a href="{{ settings.social_tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 1.5c.4 2 1.9 3.4 3.8 3.6v2.4c-1.4 0-2.7-.4-3.8-1.2v5.4a4.5 4.5 0 11-4.5-4.5c.3 0 .6 0 .9.07v2.4a2.1 2.1 0 102.1 2.1V1.5H11z" fill="currentColor"/></svg>
+          </a>
+        {% endif %}
+        {% if settings.social_facebook != blank %}
+          <a href="{{ settings.social_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 16V9.8h1.8l.3-2.1h-2.1V6.3c0-.6.2-1 1-1h1.1V3.4c-.2 0-.9-.1-1.6-.1-1.6 0-2.7 1-2.7 2.8v1.6H6.5v2.1h1.8V16h2.2z" fill="currentColor"/></svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="site-footer__col">
+      <h3 class="site-footer__heading">Boutique</h3>
+      {% for link in section.settings.menu_shop.links %}
+        <a href="{{ link.url }}" class="site-footer__link">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="site-footer__col">
+      <h3 class="site-footer__heading">Aide</h3>
+      {% for link in section.settings.menu_help.links %}
+        <a href="{{ link.url }}" class="site-footer__link">{{ link.title }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="site-footer__col site-footer__col--newsletter">
+      <h3 class="site-footer__heading">Restez informé</h3>
+      <p class="site-footer__newsletter-text">Promos et nouveautés d'été, rien de plus.</p>
+      {% form 'customer', id: 'footer-newsletter-form' %}
+        {% if form.posted_successfully? %}
+          <p class="site-footer__newsletter-success">Merci, c'est noté !</p>
+        {% else %}
+          <div class="newsletter-input-group">
+            <input type="email" name="contact[email]" placeholder="Votre e-mail" required aria-label="Adresse e-mail">
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <button type="submit" aria-label="S'inscrire">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        {% endif %}
+      {% endform %}
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. Tous droits réservés.</p>
+      <div class="site-footer__payment-icons">
+        <span>Visa</span><span>Mastercard</span><span>PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pied de page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Slogan",
+      "default": "Le meilleur de l'été, sans les longueurs."
+    },
+    {
+      "type": "link_list",
+      "id": "menu_shop",
+      "label": "Menu Boutique",
+      "default": "footer"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_help",
+      "label": "Menu Aide",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

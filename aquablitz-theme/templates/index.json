@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "badge_text": "Rupture probable — stock limité",
+        "title": "Le pistolet à eau qui tire tout seul",
+        "subtitle": "Tir automatique continu, portée 10 mètres, rechargeable en USB-C. Fini les pistolets à eau qu'il faut recharger à la main.",
+        "button_label": "Je commande le mien",
+        "button_link": "shopify://collections/all",
+        "trust_text": "4.8/5 sur plus de 300 avis"
+      }
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "bolt", "title": "Tir automatique continu", "text": "Une pression sur la gâchette suffit. Pas de rechargement manuel entre chaque tir." } },
+        "f2": { "type": "feature", "settings": { "icon": "drop", "title": "Portée 10 mètres", "text": "Un jet puissant qui atteint sa cible même à distance." } },
+        "f3": { "type": "feature", "settings": { "icon": "battery", "title": "Rechargeable USB-C", "text": "Réservoir 800ml et batterie rechargeable pour des heures de jeu." } },
+        "f4": { "type": "feature", "settings": { "icon": "shield", "title": "Résistant aux éclaboussures", "text": "Conçu pour l'usage extérieur intensif, été après été." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": {
+        "title": "Pourquoi AquaBlitz Pro ?"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Notre sélection été",
+        "products_to_show": 4
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "text": "Mes enfants ne le lâchent plus. Tir vraiment automatique, livraison plus rapide que prévu.", "author": "Camille D." } },
+        "t2": { "type": "testimonial", "settings": { "text": "Parfait pour nos soirées plage entre amis. La batterie tient largement toute une après-midi.", "author": "Yanis B." } },
+        "t3": { "type": "testimonial", "settings": { "text": "Qualité au rendez-vous, bien au-dessus des pistolets à eau classiques. Je recommande.", "author": "Sophie M." } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {
+        "title": "Ils ont adoré"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "faq_item", "settings": { "question": "Combien de temps pour recevoir ma commande ?", "answer": "<p>Le délai de livraison estimé est de 7 à 12 jours ouvrés selon votre pays de livraison.</p>" } },
+        "q2": { "type": "faq_item", "settings": { "question": "Le produit est-il adapté aux enfants ?", "answer": "<p>Oui, conçu pour un usage familial, sous supervision d'un adulte pour les moins de 8 ans.</p>" } },
+        "q3": { "type": "faq_item", "settings": { "question": "Puis-je retourner le produit ?", "answer": "<p>Oui, vous disposez de 30 jours après réception pour un retour et remboursement.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {
+        "title": "Questions fréquentes"
+      }
+    }
+  },
+  "order": ["hero", "features", "featured-collection", "testimonials", "faq"]
+}

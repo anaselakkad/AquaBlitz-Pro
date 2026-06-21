@@ -1,0 +1,25 @@
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card__image-wrap">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | image_url: width: 600 }}"
+           alt="{{ product.featured_image.alt | escape }}"
+           width="300" height="300" loading="lazy" class="product-card__image">
+    {% else %}
+      <div class="product-card__image-placeholder"></div>
+    {% endif %}
+
+    {% if product.compare_at_price > product.price %}
+      {% assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+      <span class="badge badge--sale">-{{ discount }}%</span>
+    {% endif %}
+  </div>
+
+  <h3 class="product-card__title">{{ product.title }}</h3>
+
+  <div class="product-card__price">
+    <span class="product-card__price-current">{{ product.price | money }}</span>
+    {% if product.compare_at_price > product.price %}
+      <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+    {% endif %}
+  </div>
+</a>

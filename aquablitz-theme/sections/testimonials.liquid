@@ -1,0 +1,61 @@
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title section-title--center">{{ section.settings.title }}</h2>
+
+    <div class="testimonials__grid">
+      {% for block in section.blocks %}
+        <div class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-card__stars">
+            {% for i in (1..5) %}★{% endfor %}
+          </div>
+          <p class="testimonial-card__text">&ldquo;{{ block.settings.text }}&rdquo;</p>
+          <p class="testimonial-card__author">{{ block.settings.author }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Avis clients",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Ils ont adoré"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Avis",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texte de l'avis",
+          "default": "Mes enfants ne le lâchent plus. Tir vraiment automatique, livraison plus rapide que prévu."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Auteur",
+          "default": "Camille D."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Avis clients",
+      "blocks": [
+        { "type": "testimonial", "settings": { "text": "Mes enfants ne le lâchent plus. Tir vraiment automatique, livraison plus rapide que prévu.", "author": "Camille D." } },
+        { "type": "testimonial", "settings": { "text": "Parfait pour nos soirées plage entre amis. La batterie tient largement toute une après-midi.", "author": "Yanis B." } },
+        { "type": "testimonial", "settings": { "text": "Qualité au rendez-vous, bien au-dessus des pistolets à eau classiques. Je recommande.", "author": "Sophie M." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
